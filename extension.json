@@ -1,0 +1,62 @@
+{
+	"name": "SimpleMarkdown",
+	"version": "0.1.0",
+	"author": "jmnote",
+	"description": "Render Markdown from <markdown> tags using CDN-hosted marked and DOMPurify bundles.",
+	"license-name": "Apache-2.0",
+	"type": "parserhook",
+	"requires": {
+		"MediaWiki": ">= 1.39"
+	},
+	"AutoloadNamespaces": {
+		"SimpleMarkdown\\": "src/"
+	},
+	"Hooks": {
+		"ParserFirstCallInit": "SimpleMarkdown\\Hooks::onParserFirstCallInit",
+		"OutputPageParserOutput": "SimpleMarkdown\\Hooks::onOutputPageParserOutput"
+	},
+	"config": {
+		"SmCdnMarkedVersion": {
+			"value": "18.0.5",
+			"description": "The marked npm package version or dist-tag to load from jsDelivr."
+		},
+		"SmCdnDOMPurifyVersion": {
+			"value": "3.4.11",
+			"description": "The DOMPurify npm package version or dist-tag to load from jsDelivr."
+		}
+	},
+	"ResourceModules": {
+		"ext.simpleMarkdown": {
+			"packageFiles": [
+				{
+					"name": "resources/config.json",
+					"config": {
+						"markedVersion": "SmCdnMarkedVersion",
+						"domPurifyVersion": "SmCdnDOMPurifyVersion"
+					}
+				},
+				"resources/ext.simpleMarkdown.js",
+				{
+					"name": "resources/icons.json",
+					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
+					"callbackParam": [
+						"cdxIconCheck",
+						"cdxIconCopy"
+					]
+				}
+			],
+			"styles": [
+				"resources/ext.simpleMarkdown.less"
+			],
+			"targets": [
+				"desktop",
+				"mobile"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteExtPath": "SimpleMarkdown"
+	},
+	"manifest_version": 2
+}

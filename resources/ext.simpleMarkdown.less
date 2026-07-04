@@ -1,0 +1,148 @@
+@import 'mediawiki.skin.variables.less';
+
+.simple-markdown {
+	display: block;
+	position: relative;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 1em 0;
+	padding: 1rem 3.5rem 1rem 1rem;
+	overflow-x: auto;
+	border: @border-width-base @border-style-base var( --border-color-subtle );
+	border-radius: 6px;
+	background: var( --background-color-neutral-subtle );
+	color: var( --color-base );
+	white-space: pre-wrap;
+	font-family: monospace;
+
+	&[data-markdown-state="rendered"],
+	&[data-markdown-state="loading"],
+	&[data-markdown-state="error"] {
+		white-space: normal;
+		font-family: inherit;
+	}
+
+	&[data-align="center"] {
+		margin-right: auto;
+		margin-left: auto;
+	}
+
+	&[data-align="right"] {
+		margin-left: auto;
+	}
+
+	&[data-markdown-state="error"] {
+		padding: 1rem;
+		border-color: var( --border-color-error );
+		background: var( --background-color-error-subtle );
+		color: var( --color-error );
+	}
+
+	&-actions {
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	&-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: @border-width-base @border-style-base var( --border-color-subtle );
+		border-radius: 10px;
+		background: var( --background-color-interactive-subtle );
+		color: var( --color-base );
+		cursor: pointer;
+		transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+
+		&:hover {
+			border-color: var( --border-color-interactive );
+			background: var( --background-color-base );
+			color: var( --color-base--hover );
+		}
+
+		&.is-copied {
+			color: var( --color-success );
+		}
+
+		&--icon {
+			width: 2rem;
+			height: 2rem;
+			padding: 0;
+		}
+
+		&__icon {
+			display: inline-flex;
+			width: 1rem;
+			height: 1rem;
+
+			svg {
+				display: block;
+				width: 100%;
+				height: 100%;
+				fill: currentColor;
+			}
+		}
+
+		&__svg--flip {
+			transform: scaleX( -1 );
+		}
+	}
+
+	&-content > :first-child {
+		margin-top: 0;
+	}
+
+	&-content > :last-child {
+		margin-bottom: 0;
+	}
+
+	&-content pre {
+		padding: 0.85rem 1rem;
+		overflow-x: auto;
+		border: @border-width-base @border-style-base var( --border-color-subtle );
+		border-radius: 4px;
+		background: var( --background-color-base );
+	}
+
+	&-content code {
+		padding: 0.1em 0.25em;
+		border-radius: 3px;
+		background: var( --background-color-base );
+	}
+
+	&-content pre code {
+		padding: 0;
+		background: transparent;
+	}
+
+	&-content blockquote {
+		margin-right: 0;
+		margin-left: 0;
+		padding-left: 1rem;
+		border-left: 4px solid var( --border-color-subtle );
+		color: var( --color-subtle );
+	}
+
+	&-content table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		border-collapse: collapse;
+	}
+
+	&-content th,
+	&-content td {
+		padding: 0.4rem 0.6rem;
+		border: @border-width-base @border-style-base var( --border-color-subtle );
+	}
+
+	&-content img {
+		max-width: 100%;
+		height: auto;
+	}
+}
