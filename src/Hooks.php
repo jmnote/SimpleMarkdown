@@ -43,10 +43,6 @@ class Hooks
             'data-simple-markdown' => '1',
         ];
 
-        if (isset($args['align']) && in_array($args['align'], ['left', 'center', 'right'], true)) {
-            $attributes['data-align'] = $args['align'];
-        }
-
         return [
             Html::element('div', $attributes, $source),
             'markerType' => 'nowiki',

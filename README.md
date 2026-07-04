@@ -30,16 +30,6 @@ $wgSmCdnDOMPurifyVersion = '3.4.11';
 </markdown>
 ```
 
-Optional alignment:
-
-```wiki
-<markdown align="center">
-## Centered block
-
-This Markdown block is centered as a container.
-</markdown>
-```
-
 ## Notes
 
 - Markdown is rendered in the browser with `marked`.
