@@ -10,11 +10,12 @@ MediaWiki extension for rendering Markdown from CDN-hosted `marked` and `DOMPuri
 wfLoadExtension( 'SimpleMarkdown' );
 ```
 
-Optional CDN package versions:
+Optional CDN host and package versions:
 
 ```php
-$wgSmCdnMarkedVersion = '18.0.5';
-$wgSmCdnDOMPurifyVersion = '3.4.11';
+$wgSmCdnHost = 'jsdelivr'; // or 'unpkg'
+$wgSmCdnMarkedVersion = '18.0.5'; // or 'latest'
+$wgSmCdnDOMPurifyVersion = '3.4.11'; // or 'latest'
 ```
 
 ## Usage
@@ -34,9 +35,7 @@ $wgSmCdnDOMPurifyVersion = '3.4.11';
 
 - Markdown is rendered in the browser with `marked`.
 - Rendered HTML is sanitized with `DOMPurify` before insertion.
+- `jsdelivr` is the default CDN host, but `unpkg` is supported too.
 - DOMPurify is configured for HTML output and forbids `style` tags/attributes.
 - The extension module loads only on pages that use the `<markdown>` tag.
-
-## UI Controls
-
 - Copy button: copies the original Markdown source and shows `Copied` feedback.

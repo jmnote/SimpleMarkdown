@@ -1,8 +1,9 @@
 {
 	"name": "SimpleMarkdown",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"author": "jmnote",
-	"description": "Render Markdown from <markdown> tags using CDN-hosted marked and DOMPurify bundles.",
+  	"url": "https://www.mediawiki.org/wiki/Extension:SimpleMarkdown",
+	"description": "Render Markdown from <markdown> tags using marked and DOMPurify.",
 	"license-name": "Apache-2.0",
 	"type": "parserhook",
 	"requires": {
@@ -16,25 +17,30 @@
 		"OutputPageParserOutput": "SimpleMarkdown\\Hooks::onOutputPageParserOutput"
 	},
 	"config": {
+		"SmCdnHost": {
+			"value": "jsdelivr",
+			"description": "The CDN host to load packages from. Supported values are jsdelivr and unpkg."
+		},
 		"SmCdnMarkedVersion": {
 			"value": "18.0.5",
-			"description": "The marked npm package version or dist-tag to load from jsDelivr."
+			"description": "The marked npm package version or dist-tag to load from the configured CDN host."
 		},
 		"SmCdnDOMPurifyVersion": {
 			"value": "3.4.11",
-			"description": "The DOMPurify npm package version or dist-tag to load from jsDelivr."
+			"description": "The DOMPurify npm package version or dist-tag to load from the configured CDN host."
 		}
 	},
 	"ResourceModules": {
 		"ext.simpleMarkdown": {
-			"packageFiles": [
-				{
-					"name": "resources/config.json",
-					"config": {
-						"markedVersion": "SmCdnMarkedVersion",
-						"domPurifyVersion": "SmCdnDOMPurifyVersion"
-					}
-				},
+				"packageFiles": [
+					{
+						"name": "resources/config.json",
+						"config": {
+							"cdnHost": "SmCdnHost",
+							"markedVersion": "SmCdnMarkedVersion",
+							"domPurifyVersion": "SmCdnDOMPurifyVersion"
+						}
+					},
 				"resources/ext.simpleMarkdown.js",
 				{
 					"name": "resources/icons.json",

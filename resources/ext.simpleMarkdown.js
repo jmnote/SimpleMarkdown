@@ -1,13 +1,27 @@
-( function () {
-	const config = require( './config.json' );
-	const icons = require( './icons.json' );
-	const markedUrl = 'https://cdn.jsdelivr.net/npm/marked@' + encodeURIComponent( config.markedVersion ) + '/+esm';
-	const domPurifyUrl = 'https://cdn.jsdelivr.net/npm/dompurify@' + encodeURIComponent( config.domPurifyVersion ) + '/+esm';
-	const copyStates = {
-		idle: { title: 'Copy', icon: icons.cdxIconCopy },
-		done: { title: 'Copied', icon: icons.cdxIconCheck }
-	};
-	let loadP;
+	( function () {
+		const config = require( './config.json' );
+		const icons = require( './icons.json' );
+		const cdnHost = config.cdnHost === 'unpkg' ? 'unpkg' : 'jsdelivr';
+		function buildCdnUrl( host, packageName, version ) {
+			switch ( host ) {
+				case 'unpkg':
+					if ( packageName === 'marked' ) {
+						return 'https://unpkg.com/marked@' + version + '/lib/marked.esm.js';
+					}
+
+					return 'https://unpkg.com/dompurify@' + version + '/dist/purify.es.mjs';
+				case 'jsdelivr':
+				default:
+					return 'https://cdn.jsdelivr.net/npm/' + packageName + '@' + version + '/+esm';
+			}
+		}
+		const markedUrl = buildCdnUrl( cdnHost, 'marked', config.markedVersion );
+		const domPurifyUrl = buildCdnUrl( cdnHost, 'dompurify', config.domPurifyVersion );
+		const copyStates = {
+			idle: { title: 'Copy', icon: icons.cdxIconCopy },
+			done: { title: 'Copied', icon: icons.cdxIconCheck }
+		};
+		let loadP;
 
 	function load() {
 		if ( !loadP ) {
