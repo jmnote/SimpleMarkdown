@@ -1,13 +1,13 @@
 {
 	"name": "SimpleMarkdown",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"author": "jmnote",
 	"url": "https://www.mediawiki.org/wiki/Extension:SimpleMarkdown",
 	"description": "Render Markdown from <markdown> tags using marked and DOMPurify.",
 	"license-name": "Apache-2.0",
 	"type": "parserhook",
 	"requires": {
-		"MediaWiki": ">= 1.39"
+		"MediaWiki": ">= 1.43.0"
 	},
 	"AutoloadNamespaces": {
 		"SimpleMarkdown\\": "src/"
